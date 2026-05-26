@@ -203,7 +203,7 @@ class ImageMagickHandler extends BaseHandler
         }
 
         $cmd = $this->config->libraryPath;
-        $cmd .= $action === '-version' ? ' ' . $action : ' -quality ' . $quality . ' ' . $action;
+        $cmd .= $action === '-version' ? ' ' . escapeshellarg($action) : ' -quality ' . $quality . ' ' . escapeshellarg($action);
 
         $retval = 1;
         $output = [];
